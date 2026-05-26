@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Legacy Events — clean, modern, editorial design system */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    --primary: 0 0% 5%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 0% 5%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 5%;
+
+    --radius: 0.125rem;
+
+    /* Brand tokens — monochrome */
+    --ink: 0 0% 5%;
+    --canvas: 0 0% 100%;
+    --bone: 0 0% 96%;
+    --clay: 0 0% 5%;
+    --clay-soft: 0 0% 90%;
+    --hairline: 0 0% 90%;
+
+    --shadow-soft: 0 1px 2px hsl(0 0% 0% / 0.04), 0 8px 30px -10px hsl(0 0% 0% / 0.08);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 5%;
+    --sidebar-primary: 0 0% 5%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 5%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 0 0% 5%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Lato', sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+
+  .eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--hairline)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--hairline)) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .noise {
+    background-image: radial-gradient(hsl(var(--ink) / 0.025) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+}
